@@ -63,19 +63,18 @@ def build_desktop(python: str = sys.executable, cli_path: Path = ROOT / "cli.py"
     return "\n".join(lines)
 
 
-def main() -> int:
+def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--uninstall", action="store_true")
     if ap.parse_args().uninstall:
         TARGET.unlink(missing_ok=True)
         print(f"removed {TARGET}")
-        return 0
+        return
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(build_desktop())
     os.chmod(TARGET, 0o755)
     print(f"installed {TARGET}")
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

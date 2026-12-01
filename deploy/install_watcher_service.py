@@ -31,7 +31,7 @@ def systemctl(*args: str) -> None:
     subprocess.run(["systemctl", "--user", *args], check=False)
 
 
-def main() -> int:
+def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--uninstall", action="store_true")
     ap.add_argument("--name", default="fileforge-watcher")
@@ -42,13 +42,12 @@ def main() -> int:
         target.unlink(missing_ok=True)
         systemctl("daemon-reload")
         print(f"removed {target}")
-        return 0
+        return
     UNIT_DIR.mkdir(parents=True, exist_ok=True)
     target.write_text(render())
     systemctl("daemon-reload")
     print(f"installed {target}\nstart it with: systemctl --user enable --now {args.name}.service")
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
