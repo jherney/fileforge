@@ -26,7 +26,7 @@ function extOf(name) {
 const ALIAS = { jpeg: "jpg", tif: "tiff" };
 const LABEL = { jpg: "JPG / JPEG", tiff: "TIFF / TIF" };
 const srcKey = (ext) => ALIAS[ext] || ext;
-const mainSources = () => Object.keys(SOURCES).filter((e) => !(e in ALIAS)).sort();
+const mainSources = () => Object.keys(SOURCES).filter((e) => !(e in ALIAS)).sort((a, b) => a.localeCompare(b));
 const DEFAULT_TARGETS = ["pdf", "png", "jpg"];
 
 function setStatus(msg, cls = "") {
@@ -133,7 +133,7 @@ function renderAvailable() {
   el.innerHTML = "<h2>Supported conversions</h2>";
   const rows = document.createElement("div");
   rows.className = "rows";
-  for (const src of Object.keys(SOURCES).sort()) {
+  for (const src of Object.keys(SOURCES).sort((a, b) => a.localeCompare(b))) {
     if (src in ALIAS) continue; // shown under its main entry
     const row = document.createElement("div");
     row.className = "row";
@@ -251,4 +251,4 @@ fromSel.addEventListener("change", () => {
 toSel.addEventListener("change", () => { setStatus(""); syncUi(); });
 go.addEventListener("click", convert);
 
-loadFormats();
+void loadFormats();
